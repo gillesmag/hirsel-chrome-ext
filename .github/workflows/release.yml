@@ -1,0 +1,50 @@
+name: Release
+
+# Pushing a version tag (v0.1.0) builds the extension and publishes it as a
+# GitHub release with the packaged extension attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # Only the end-to-end tests need a browser, and they don't run here.
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check the tag matches the manifest version
+        run: |
+          version=$(node -p "require('./src/manifest.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Package the extension
+        run: |
+          cd dist/chromium
+          zip -r "../../hirsel-github-$GITHUB_REF_NAME.zip" .
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "hirsel-github-$GITHUB_REF_NAME.zip" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --notes "Download \`hirsel-github-$GITHUB_REF_NAME.zip\`, unzip it, open \`chrome://extensions\`, turn on **Developer mode**, choose **Load unpacked**, and select the unzipped folder."

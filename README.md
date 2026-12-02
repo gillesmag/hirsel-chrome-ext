@@ -13,6 +13,13 @@ Colors come from GitHub's own syntax theme, so they follow your light or dark th
 
 ## Install
 
+Download the zip from the
+[latest release](https://github.com/gillesmag/hirsel-chrome-ext/releases/latest)
+and unzip it. Open `chrome://extensions`, turn on **Developer mode**, choose
+**Load unpacked**, and select the unzipped folder.
+
+Or build it yourself:
+
 ```sh
 npm install
 npm run build
@@ -32,6 +39,20 @@ Built with [Extension.js](https://extension.js.org). Needs Node.js 22.12 or newe
 - `npm run grammar` rebuilds `public/grammar` from a Hirsel checkout
   (`HIRSEL_REPO`, default `~/work/hirsel`). Run it when the grammar or its
   highlight queries change. The first run downloads the WASI SDK.
+
+## Release
+
+Set the new version in `src/manifest.json` and `package.json`, commit, then tag
+and push:
+
+```sh
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+The tag triggers `.github/workflows/release.yml`, which builds the extension
+and attaches the zip to a new GitHub release. The tag must match the manifest
+version.
 
 ## How it works
 
