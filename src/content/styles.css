@@ -1,0 +1,12 @@
+/* Colors come from GitHub's own syntax theme variables, so the highlighting
+   follows whichever light or dark theme the page uses. */
+::highlight(hirsel-comment) { color: var(--color-prettylights-syntax-comment); }
+::highlight(hirsel-keyword) { color: var(--color-prettylights-syntax-keyword); }
+::highlight(hirsel-operator) { color: var(--color-prettylights-syntax-keyword); }
+::highlight(hirsel-string) { color: var(--color-prettylights-syntax-string); }
+::highlight(hirsel-constant) { color: var(--color-prettylights-syntax-constant); }
+::highlight(hirsel-constructor) { color: var(--color-prettylights-syntax-constant); }
+::highlight(hirsel-function) { color: var(--color-prettylights-syntax-entity); }
+::highlight(hirsel-type) { color: var(--color-prettylights-syntax-variable); }
+::highlight(hirsel-attribute) { color: var(--color-prettylights-syntax-entity-tag); }
+::highlight(hirsel-label) { color: var(--color-prettylights-syntax-entity-tag); }

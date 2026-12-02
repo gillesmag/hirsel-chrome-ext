@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "name": "hirsel-github",
+  "description": "Syntax highlighting for Hirsel (.hirsel, .hcfg) on GitHub.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "extension dev",
+    "start": "extension start",
+    "build": "extension build",
+    "preview": "extension preview",
+    "grammar": "node scripts/build-grammar.mjs",
+    "test": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "web-tree-sitter": "0.27.2"
+  },
+  "devDependencies": {
+    "extension": "^4.4.2",
+    "puppeteer": "^25.19.0",
+    "tree-sitter-cli": "0.27.2"
+  }
+}
